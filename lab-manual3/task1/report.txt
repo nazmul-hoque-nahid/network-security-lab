@@ -1,0 +1,8 @@
+Encryption commands:
+- openssl enc -aes-128-cbc -e -in plain.txt -out encrypt-aes128cbc.bin -K 00112233445566778889aabbccddeeff -iv 01020304050607080000000000000000
+- openssl enc -aes-128-ctr -e -in plain.txt -out encrypt-aes128ctr.bin -K 00112233445566778889aabbccddeeff -iv 01020304050607080000000000000000 
+- openssl enc -aes-128-cfb -e -in plain.txt -out encrypt-aes128cfb.bin -K 00112233445566778889aabbccddeeff -iv 01020304050607080000000000000000
+Decryption commands:
+- openssl enc -aes-128-cbc -d -in  cipher-aes128cbc.bin -out decrypt-aes128cbc.txt -K 00112233445566778889aabbccddeeff -iv 01020304050607080000000000000000
+- openssl enc -aes-128-ctr -d -in  cipher-aes128ctr.bin -out decrypt-aes128ctr.txt -K 00112233445566778889aabbccddeeff -iv 01020304050607080000000000000000 
+- openssl enc -aes-128-cfb -d -in  cipher-aes128cfb.bin -out decrypt-aes128cfb.txt -K 00112233445566778889aabbccddeeff -iv 01020304050607080000000000000000

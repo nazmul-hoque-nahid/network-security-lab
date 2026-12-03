@@ -1,0 +1,1 @@
+openssl enc is a command-line utility in OpenSSL used to encrypt and decrypt data using symmetric encryption algorithms.
