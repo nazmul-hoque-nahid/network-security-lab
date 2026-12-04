@@ -1,0 +1,21 @@
+H1:
+ MD5:
+  - command: openssl dgst -md5 message.txt
+  - output: MD5(message.txt)= b8fb69bf1b4bb67b839d7a3d186be3f5
+ SHA256:
+  - command: openssl dgst -sha256 message.txt
+  - output: SHA2-256(message.txt)= 2a133f922a90d1df62c51482e91ddd0df6a67a61087f492955b39543bd626040
+H2:
+ MD5:
+  - command: openssl dgst -md5 flipped_message.txt
+  - output: MD5(flipped_message.txt)= af4bab652a9c047a2c0ef63833a8f371 
+ SHA256:
+  - command: openssl dgst -sha256 flipped_message.txt
+  - output: SHA2-256(flipped_message.txt)= ecc86a1c9191de79b9042d93cd42e580bbbe78e6e1f6206ae458827d64ed88fb
+
+Property	H1	         H2
+Input	Original file	  File with 1 bit changed
+MD5	Original MD5	  Completely different MD5
+SHA-256	Original SHA-256  Completely different SHA-256
+
+As flipping change Message so flipped message hash produce completely different Digest.

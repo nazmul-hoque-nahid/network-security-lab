@@ -1,0 +1,1 @@
+Uhe Avalanche Effect means that changing even a single bit in the input should produce a significantly different hash value.
