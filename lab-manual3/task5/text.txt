@@ -1,0 +1,1 @@
+A cryptographic hash function takes input data of any size and produces a fixed-size output called a message digest or hash.

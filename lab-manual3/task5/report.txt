@@ -1,0 +1,16 @@
+MD5:
+- command: openssl dgst -md5 text.txt
+- output: MD5(text.txt)= fd1a6f9da574bbc7c9852b9ddae93c6b
+SHA-256:
+- command: openssl dgst -sha256 text.txt
+- output: SHA2-256(text.txt)= b5451c54b556afa9d03c1c1123981b461887d8f7b66568447d79522650207859
+SHA-512:
+- command: openssl dgst -sha512 text.txt
+- output: SHA2-512(text.txt)= bd20bbb0b47c8637495f1f5824f2eba386a53a3c31b96364a00da926ae0f8b44d027a72998f1d6c43bce08f5ce62a21ff8e74d8b4a86954ba53b04305c2c5e34 
+
+Observations:
+1. Different hashing algorithms generate different digest values for the same input.
+2. Each algorithm produces a fixed-length digest.
+3. MD5 produces 128-bit output, SHA-1 produces 160-bit output, and SHA-256 produces 256-bit output.
+4. A small change in the original message produces a significantly different digest.
+5. Hashing is a one-way operation and is not intended for recovering the original message.
