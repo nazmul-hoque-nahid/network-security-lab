@@ -1,0 +1,28 @@
+HMAC-MD5:
+- command: openssl dgst -md5 -hmac "secretKey123" message.txt 
+- output: HMAC-MD5(message.txt)= 8db91a4c5a42f590e7221f5ac12b84ca
+- command: openssl dgst -md5 -hmac "secret" message.txt
+- output: HMAC-MD5(message.txt)= f9dfae2633500de092324d61bed07668
+- command: openssl dgst -md5 -hmac "secretKey22222222223333333333" message.txt
+- output: HMAC-MD5(message.txt)= 29dffb37567c813a2fd9df8a2a7ddc23
+HMAC-SHA256:
+- command: openssl dgst -sha256 -hmac "secretKey123" message.txt
+- output: HMAC-SHA2-256(message.txt)= e0f5359a6a0f7b21f4b7489f0e7199a58f409ab073385bed21b04af2ca5fa7a0
+- command: openssl dgst -sha256 -hmac "secret" message.txt
+- output: HMAC-SHA2-256(message.txt)= 6990505a09c8fdb66cf9ed8e8a67f2e8cda674cb4126f7b46dba8b3a7d8c3cc3
+- command: openssl dgst -sha256 -hmac "secretKey22222222223333333333" message.txt
+- output: HMAC-SHA2-256(message.txt)= e8273bd65437df7a8fab3cd08b2bcd525ee3e1b19b95879084b650d9a76369f1
+HMAC-SHA1:
+- command: openssl dgst -sha1 -hmac "secretKey123" message.txt
+- output: HMAC-SHA1(message.txt)= 7a4b58404ba90a255e9ed3b5373dc24c5ccbc8cb
+- command: openssl dgst -sha1 -hmac "secret" message.txt
+- output: HMAC-SHA1(message.txt)= 103fa166afa4ae8261f8bc7438089917f5ae7a31
+- command: openssl dgst -sha1 "secretKey22222222223333333333" message.txt
+- output: HMAC-SHA1(message.txt)= 16b335995825754531ea67d295872279b38276d6 
+ 
+Do we have to use a key with a fixed size in HMAC?
+Ans: No.HMAC does not require a fixed-size secret key.HMAC internally processes the key according to the block size of the selected hash algorithm.
+HMAC internally handles keys as follows:
+1.If the key is shorter than the hash function's block size, it is padded with zeros.
+2.If the key is equal to the block size, it is used directly.
+3.If the key is longer than the block size, it is first hashed, and the resulting digest is padded to the block size.
